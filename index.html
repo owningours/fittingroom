@@ -83,9 +83,9 @@ input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
 {
 const PATH='tryon-';
 /* pixel size of each design file; a design is never shown larger than half of this, so it stays sharp */
-const SZ={phalaenopsis:[703,900],orchid:[219,215],butterfly:[244,229],columbine:[355,514],lily:[287,449],hanging:[371,635],iris:[391,900],spotted:[506,900],deer:[749,757]};
+const SZ={phalaenopsis:[703,900],'tulip-a':[681,1000],'tulip-b':[617,1000],monstera:[1000,963],orchid:[219,215],butterfly:[244,229],columbine:[355,514],lily:[287,449],hanging:[371,635],iris:[391,900],spotted:[506,900],deer:[749,757]};
 /* one card per design, in this order */
-const CARDS=['phalaenopsis','orchid','columbine','lily','butterfly','hanging','iris','spotted','deer'];
+const CARDS=['phalaenopsis','tulip-a','monstera','orchid','columbine','tulip-b','lily','butterfly','hanging','iris','spotted','deer'];
 const $=id=>document.getElementById(id);
 const app=$('app'),stage=$('stage'),ph=$('ph'),ring=$('ring'),bookArea=$('bookArea'),layersEl=$('layers'),flipB=$('flipB');
 const imgs={};Object.keys(SZ).forEach(id=>{const im=new Image();im.src=PATH+id+'.png';imgs[id]=im});
@@ -106,7 +106,7 @@ function size(){
   const W=ring.clientWidth,H=ring.clientHeight;
   CH=Math.max(110,Math.min(H*0.80,420));CW=CH*0.74;
   R=CW/2/Math.tan(Math.PI/n)*1.18;
-  if(R>W*0.6){R=W*0.6;CW=R/1.18*Math.tan(Math.PI/n)*2;CH=CW/0.74}
+  if(R>W*0.8){R=W*0.8;CW=R/1.18*Math.tan(Math.PI/n)*2;CH=CW/0.74}
   ring.style.setProperty('--cw',CW+'px');ring.style.setProperty('--ch',CH+'px');
   ring.style.perspective=Math.max(700,R*3.2)+'px';
   cards.forEach((c,i)=>{c.style.transform=`rotateY(${i*step}deg) translateZ(${R}px)`});
